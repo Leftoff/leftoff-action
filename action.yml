@@ -1,5 +1,5 @@
 name: Leftoff Memory Updater
-description: Update a repo's Leftoff memory when a pull request merges, so the next session picks up where the team left off. No model key required.
+description: Update your repo's Leftoff AI memory on every merged pull request, so the next session picks up where you left off.
 author: Leftoff
 branding:
   icon: bookmark
