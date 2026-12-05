@@ -1,0 +1,19 @@
+{
+  "name": "leftoff-action",
+  "private": true,
+  "description": "Update a repo's Leftoff memory when a pull request merges.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Leftoff <support@leftoffai.com> (https://leftoffai.com)",
+  "homepage": "https://leftoffai.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Leftoff/leftoff-action.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

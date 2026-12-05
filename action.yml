@@ -1,0 +1,50 @@
+name: Leftoff Memory Updater
+description: Update a repo's Leftoff memory when a pull request merges, so the next session picks up where the team left off. No model key required.
+author: Leftoff
+branding:
+  icon: bookmark
+  color: gray-dark
+
+inputs:
+  token:
+    description: Token used to push the memory commit or open a follow-up pull request. Defaults to the workflow token.
+    default: ${{ github.token }}
+    required: false
+  mode:
+    description: auto commits to the base branch and opens a follow-up pull request if that push is rejected. commit always pushes. pull_request always opens a follow-up pull request.
+    default: auto
+    required: false
+  model-key:
+    description: Optional. A model API key for a richer summary. Leave empty to use the deterministic summary. The key is not logged.
+    required: false
+    default: ''
+  model-provider:
+    description: openai or anthropic. Used only when model-key is set.
+    default: openai
+    required: false
+  model-name:
+    description: Model id. Used only when model-key is set. Defaults to gpt-4o-mini or claude-3-5-haiku-latest.
+    default: ''
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout the base branch
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event.pull_request.base.ref }}
+        token: ${{ inputs.token }}
+        fetch-depth: 1
+        persist-credentials: true
+    - name: Update Leftoff memory
+      shell: bash
+      env:
+        LEFTOFF_TOKEN: ${{ inputs.token }}
+        LEFTOFF_MODE: ${{ inputs.mode }}
+        LEFTOFF_MODEL_KEY: ${{ inputs.model-key }}
+        LEFTOFF_MODEL_PROVIDER: ${{ inputs.model-provider }}
+        LEFTOFF_MODEL_NAME: ${{ inputs.model-name }}
+        LEFTOFF_REPOSITORY: ${{ github.repository }}
+        LEFTOFF_BASE_REF: ${{ github.event.pull_request.base.ref }}
+      run: node "${{ github.action_path }}/run.mjs"
